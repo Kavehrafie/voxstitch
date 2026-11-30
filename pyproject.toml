@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxstitch"
+version = "0.1.0"
+description = "Terminal UI for editing multi-speaker podcast records"
+requires-python = ">=3.12"
+dependencies = [
+  "textual>=8.2.8",
+  "numpy>=2.5",
+  "soundfile>=0.14",
+  "replicate>=1.0",
+  "pydantic>=2.14.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["voxstitch*"]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.0","ruff>=0.17"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
